@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PathSelect routing icon">
+  <rect x="12" y="12" width="232" height="232" rx="48"
+        fill="#18324A" stroke="#DDEAF2" stroke-width="8" />
+
+  <path d="M58 128 H108 C126 128 132 113 144 98 L166 76 H196"
+        fill="none" stroke="#4DA3FF" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M108 128 C126 128 132 143 144 158 L166 180 H196"
+        fill="none" stroke="#42D3C5" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round" />
+
+  <circle cx="55" cy="128" r="20" fill="#F4F8FB" stroke="#18324A" stroke-width="8" />
+  <circle cx="111" cy="128" r="15" fill="#F4F8FB" stroke="#18324A" stroke-width="7" />
+
+  <path d="M190 55 L218 76 L190 97 Z" fill="#4DA3FF" />
+  <path d="M190 159 L218 180 L190 201 Z" fill="#42D3C5" />
+</svg>

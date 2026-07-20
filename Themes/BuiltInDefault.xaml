@@ -1,0 +1,62 @@
+<!--
+  PATHSELECT BUILT-IN DEFAULT THEME - COMPILE-TIME RESOURCE ONLY
+
+  This ResourceDictionary is the source for the immutable Default theme compiled
+  into PathSelect.exe. At runtime, PathSelect loads the compiled resource from the
+  executable so a complete, usable theme is always available.
+
+  This file is part of the source project only. It is intentionally excluded from
+  the deployed Themes directory and must not be copied into the live application
+  environment. The external Themes\Default.xaml file is the documentation,
+  reference implementation, and template intended for users to inspect and copy.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/PathSelect;component/Themes/Common.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <sys:String x:Key="ThemeDisplayName">Default</sys:String>
+  <sys:Double x:Key="InvisibleControlOpacity">0</sys:Double>
+  <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#BDC4CB" />
+  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#D3D9DF" />
+  <SolidColorBrush x:Key="CardBackgroundBrush" Color="#D3D9DF" />
+  <SolidColorBrush x:Key="ActiveCardBackgroundBrush" Color="#E6EAEE" />
+  <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#BDC4CB" />
+  <SolidColorBrush x:Key="DialogPanelBackgroundBrush" Color="#D3D9DF" />
+  <SolidColorBrush x:Key="InputBackgroundBrush" Color="#E6EAEE" />
+  <SolidColorBrush x:Key="PanelBorderBrush" Color="#929CA7" />
+  <SolidColorBrush x:Key="DialogBorderBrush" Color="#929CA7" />
+  <SolidColorBrush x:Key="InputBorderBrush" Color="#929CA7" />
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#2C3440" />
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#5B6675" />
+  <SolidColorBrush x:Key="MutedTextBrush" Color="#5B6675" />
+  <SolidColorBrush x:Key="StatusTextBrush" Color="#5B6675" />
+  <SolidColorBrush x:Key="AccentBrush" Color="#5D7183" />
+  <SolidColorBrush x:Key="AccentForegroundBrush" Color="#F4F7FA" />
+  <SolidColorBrush x:Key="InputSelectionBrush" Color="#ADB6C0" />
+  <SolidColorBrush x:Key="PrimaryButtonBackgroundBrush" Color="#5D7183" />
+  <SolidColorBrush x:Key="PrimaryButtonTextBrush" Color="#F4F7FA" />
+  <SolidColorBrush x:Key="PrimaryButtonBorderBrush" Color="#4D5F70" />
+  <SolidColorBrush x:Key="PrimaryButtonHoverBrush" Color="#687B8C" />
+  <SolidColorBrush x:Key="PrimaryButtonPressedBrush" Color="#506373" />
+  <SolidColorBrush x:Key="PrimaryButtonPressedBorderBrush" Color="#435463" />
+  <SolidColorBrush x:Key="ButtonDisabledBackgroundBrush" Color="#B4BDC6" />
+  <SolidColorBrush x:Key="ButtonDisabledTextBrush" Color="#5B6675" />
+  <SolidColorBrush x:Key="ButtonDisabledBorderBrush" Color="#98A3AE" />
+  <SolidColorBrush x:Key="DisabledBackgroundBrush" Color="#B4BDC6" />
+  <SolidColorBrush x:Key="DisabledTextBrush" Color="#5B6675" />
+  <SolidColorBrush x:Key="DisabledBorderBrush" Color="#98A3AE" />
+  <SolidColorBrush x:Key="ButtonFocusBorderBrush" Color="#748897" />
+  <SolidColorBrush x:Key="ValidationTextBrush" Color="#926568" />
+  <SolidColorBrush x:Key="StatusGoodBrush" Color="#50735E" />
+  <SolidColorBrush x:Key="StatusWarningBrush" Color="#806B45" />
+  <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="#E5DDCF" />
+  <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="#806B45" />
+  <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="#4F452F" />
+  <SolidColorBrush x:Key="StatusErrorBrush" Color="#926568" />
+  <SolidColorBrush x:Key="DialogInformationBrush" Color="#5D7183" />
+  <SolidColorBrush x:Key="DialogWarningBrush" Color="#5D7183" />
+  <SolidColorBrush x:Key="DialogErrorBrush" Color="#926568" />
+  <SolidColorBrush x:Key="DialogConfirmationBrush" Color="#5D7183" />
+</ResourceDictionary>

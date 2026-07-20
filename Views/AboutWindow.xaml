@@ -1,0 +1,39 @@
+<Window x:Class="PathSelect.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About PathSelect"
+        Width="{DynamicResource AboutWindowWidth}"
+        Height="{DynamicResource AboutWindowHeight}"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource DialogBackgroundBrush}">
+  <Grid Margin="{DynamicResource WindowPadding}"
+        Background="{DynamicResource DialogBackgroundBrush}">
+    <Border Style="{DynamicResource DialogCardStyle}">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="{DynamicResource AboutContentMaximumWidth}">
+          <TextBlock Text="PathSelect" Style="{DynamicResource TitleTextStyle}" HorizontalAlignment="Center" />
+          <TextBlock Text="A portable desktop utility for selecting between two configurable network paths."
+                     TextAlignment="Center" TextWrapping="Wrap" Margin="{DynamicResource AboutDescriptionTopMargin}" />
+          <StackPanel Margin="{DynamicResource AboutSectionTopMargin}">
+            <TextBlock Text="Build Information" Style="{DynamicResource SectionTitleTextStyle}" Margin="{DynamicResource AboutHeadingBottomMargin}" />
+            <TextBlock Text="Author: David Courtney" />
+            <TextBlock x:Name="BuildText" Text="Build:" Margin="{DynamicResource AboutLineTopMargin}" />
+            <TextBlock Text="Framework: .NET Framework 4.8" Margin="{DynamicResource AboutLineTopMargin}" />
+          </StackPanel>
+          <TextBlock Text="Copyright © 2026" Style="{DynamicResource MutedTextStyle}" HorizontalAlignment="Center" Margin="{DynamicResource AboutSectionTopMargin}" />
+        </StackPanel>
+        <Button Grid.Row="1"
+                Content="Close"
+                Width="{DynamicResource AboutButtonWidth}"
+                HorizontalAlignment="Center"
+                IsDefault="True"
+                IsCancel="True"
+                Click="Close_Click" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

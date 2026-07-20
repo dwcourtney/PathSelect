@@ -1,0 +1,178 @@
+<UserControl x:Class="PathSelect.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource WindowBackgroundBrush}">
+  <Grid Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="{DynamicResource SettingsHeaderBottomMargin}">
+      <TextBlock Text="Settings" Style="{DynamicResource ViewTitleTextStyle}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1"
+                  AutomationProperties.AutomationId="SettingsScrollViewer"
+                  Background="{DynamicResource WindowBackgroundBrush}"
+                  VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="{DynamicResource StandardColumnGap}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+
+          <Border Grid.Column="0" Style="{DynamicResource CardStyle}">
+            <StackPanel>
+              <TextBlock Text="Path A" Style="{DynamicResource SectionTitleTextStyle}" Margin="{DynamicResource CardHeadingBottomMargin}" />
+
+              <TextBlock Text="Network adapter" Style="{DynamicResource LabelTextStyle}" />
+              <ComboBox AutomationProperties.AutomationId="PathAAdapter"
+                        ItemsSource="{Binding Adapters}"
+                        SelectedItem="{Binding SelectedPathAAdapter}"
+                        DisplayMemberPath="DisplayText"
+                        TabIndex="0"
+                        ToolTip="Choose the installed network adapter used by this path."
+                        Margin="{DynamicResource FieldBottomMargin}" />
+
+              <TextBlock Text="Path display name" Style="{DynamicResource LabelTextStyle}" />
+              <TextBox AutomationProperties.AutomationId="PathADisplayName"
+                       Text="{Binding PathADisplayName, UpdateSourceTrigger=PropertyChanged}"
+                       IsEnabled="{Binding IsPathAAdapterSelected}"
+                       TabIndex="1"
+                       ToolTip="The friendly name shown for this path throughout PathSelect."
+                       Margin="{DynamicResource FieldBottomMargin}" />
+
+              <TextBlock Text="Gateway override (optional)" Style="{DynamicResource LabelTextStyle}" />
+              <TextBox AutomationProperties.AutomationId="PathAGatewayOverride"
+                       Text="{Binding PathAGatewayOverride, UpdateSourceTrigger=PropertyChanged}"
+                       IsEnabled="{Binding IsPathAAdapterSelected}"
+                       TabIndex="2"
+                       ToolTip="Normally leave this blank. If specified, this address is used instead of the adapter's detected default gateway during connectivity tests." />
+            </StackPanel>
+          </Border>
+
+          <Border Grid.Column="2" Style="{DynamicResource CardStyle}">
+            <StackPanel>
+              <TextBlock Text="Path B" Style="{DynamicResource SectionTitleTextStyle}" Margin="{DynamicResource CardHeadingBottomMargin}" />
+
+              <TextBlock Text="Network adapter" Style="{DynamicResource LabelTextStyle}" />
+              <ComboBox AutomationProperties.AutomationId="PathBAdapter"
+                        ItemsSource="{Binding Adapters}"
+                        SelectedItem="{Binding SelectedPathBAdapter}"
+                        DisplayMemberPath="DisplayText"
+                        TabIndex="3"
+                        ToolTip="Choose the installed network adapter used by this path."
+                        Margin="{DynamicResource FieldBottomMargin}" />
+
+              <TextBlock Text="Path display name" Style="{DynamicResource LabelTextStyle}" />
+              <TextBox AutomationProperties.AutomationId="PathBDisplayName"
+                       Text="{Binding PathBDisplayName, UpdateSourceTrigger=PropertyChanged}"
+                       IsEnabled="{Binding IsPathBAdapterSelected}"
+                       TabIndex="4"
+                       ToolTip="The friendly name shown for this path throughout PathSelect."
+                       Margin="{DynamicResource FieldBottomMargin}" />
+
+              <TextBlock Text="Gateway override (optional)" Style="{DynamicResource LabelTextStyle}" />
+              <TextBox AutomationProperties.AutomationId="PathBGatewayOverride"
+                       Text="{Binding PathBGatewayOverride, UpdateSourceTrigger=PropertyChanged}"
+                       IsEnabled="{Binding IsPathBAdapterSelected}"
+                       TabIndex="5"
+                       ToolTip="Normally leave this blank. If specified, this address is used instead of the adapter's detected default gateway during connectivity tests." />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <Border Style="{DynamicResource CardStyle}" Margin="{DynamicResource CardTopMargin}">
+          <StackPanel>
+            <TextBlock Text="Application settings" Style="{DynamicResource SectionTitleTextStyle}" Margin="{DynamicResource CardHeadingBottomMargin}" />
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="{DynamicResource StandardColumnGap}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Internet ping target" Style="{DynamicResource LabelTextStyle}" />
+                <TextBox AutomationProperties.AutomationId="InternetPingTarget"
+                         Text="{Binding InternetPingTarget, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="6"
+                         ToolTip="The IP address used to verify basic Internet connectivity." />
+              </StackPanel>
+
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="DNS lookup host" Style="{DynamicResource LabelTextStyle}" />
+                <TextBox AutomationProperties.AutomationId="DnsLookupHost"
+                         Text="{Binding DnsLookupHost, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="7"
+                         ToolTip="The hostname used to verify DNS resolution." />
+              </StackPanel>
+
+              <StackPanel Grid.Row="1" Grid.Column="0" Margin="{DynamicResource SettingsSecondRowTopMargin}">
+                <TextBlock Text="Adapter startup timeout (seconds)" Style="{DynamicResource LabelTextStyle}" />
+                <TextBox AutomationProperties.AutomationId="AdapterTimeout"
+                         Text="{Binding AdapterTimeoutText, UpdateSourceTrigger=PropertyChanged}"
+                         TabIndex="8"
+                         ToolTip="How long PathSelect waits for an adapter to become operational before considering the attempt unsuccessful." />
+              </StackPanel>
+
+              <StackPanel Grid.Row="1" Grid.Column="2" Margin="{DynamicResource SettingsSecondRowTopMargin}">
+                <TextBlock Text="Theme" Style="{DynamicResource LabelTextStyle}" />
+                <ComboBox AutomationProperties.AutomationId="Theme"
+                          ItemsSource="{Binding Themes}"
+                          SelectedItem="{Binding SelectedTheme}"
+                          ItemContainerStyle="{StaticResource ValidatedThemeComboBoxItemStyle}"
+                          TabIndex="9"
+                          ToolTip="Choose the application color theme. Changes are previewed immediately." />
+              </StackPanel>
+
+              <CheckBox Grid.Row="2"
+                        Grid.ColumnSpan="3"
+                        AutomationProperties.AutomationId="EnableLogging"
+                        Content="Enable logging"
+                        IsChecked="{Binding EnableLogging}"
+                        TabIndex="10"
+                        Margin="{DynamicResource SettingsSecondRowTopMargin}"
+                        ToolTip="Write troubleshooting information to PathSelect.log beside the executable." />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{DynamicResource CardStyle}" Margin="{DynamicResource CardTopMargin}">
+          <StackPanel>
+            <TextBlock Text="Priority routing metrics" Style="{DynamicResource SectionTitleTextStyle}" Margin="{DynamicResource CardHeadingBottomMargin}" />
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="{DynamicResource StandardColumnGap}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="Preferred metric" Style="{DynamicResource LabelTextStyle}" />
+                <TextBox AutomationProperties.AutomationId="PreferredMetric"
+                         Text="{Binding PreferredMetricText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="The lower interface metric assigned to the preferred path in Priority Routing mode." />
+              </StackPanel>
+              <StackPanel Grid.Column="2">
+                <TextBlock Text="Secondary metric" Style="{DynamicResource LabelTextStyle}" />
+                <TextBox AutomationProperties.AutomationId="SecondaryMetric"
+                         Text="{Binding SecondaryMetricText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="The higher interface metric assigned to the secondary path in Priority Routing mode." />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid Grid.Row="2" Margin="{DynamicResource SettingsFooterTopMargin}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="{DynamicResource ValidationMessageButtonGap}" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Style="{DynamicResource ValidationMessagePanelStyle}"
+              MaxWidth="{DynamicResource ValidationMessageMaximumWidth}"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Center"
+              Visibility="{Binding ElementName=ValidationMessageText, Path=Visibility}">
+        <TextBlock x:Name="ValidationMessageText"
+                   AutomationProperties.AutomationId="ValidationMessage"
+                   Text="{Binding ValidationMessage}"
+                   Style="{DynamicResource ValidationMessageTextStyle}" />
+      </Border>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Cancel" Width="{DynamicResource DialogButtonWidth}" TabIndex="11" Command="{Binding CancelCommand}" />
+        <Button Content="Save" Width="{DynamicResource DialogButtonWidth}" TabIndex="12" Margin="{DynamicResource ButtonLeftMargin}" Command="{Binding SaveCommand}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

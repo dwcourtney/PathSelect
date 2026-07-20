@@ -1,0 +1,51 @@
+<Window x:Class="PathSelect.Views.ThemedDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="{DynamicResource MessageDialogWidth}"
+        Height="{DynamicResource MessageDialogHeight}"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource DialogBackgroundBrush}">
+  <Grid Margin="{DynamicResource WindowPadding}"
+        Background="{DynamicResource DialogBackgroundBrush}">
+    <Border Style="{DynamicResource DialogCardStyle}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="{DynamicResource DialogAccentColumnWidth}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+          <Border x:Name="DialogAccent" Background="{DynamicResource DialogInformationBrush}" />
+          <TextBlock x:Name="HeadingText"
+                     Grid.Column="1"
+                     Style="{DynamicResource SectionTitleTextStyle}"
+                     Margin="{DynamicResource DialogTitleMargin}"
+                     VerticalAlignment="Center" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="{DynamicResource DialogMessageMargin}"
+                      Background="{DynamicResource DialogPanelBackgroundBrush}"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+          <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="SecondaryButton"
+                  Width="{DynamicResource DialogButtonWidth}"
+                  Margin="{DynamicResource DialogPrimaryButtonMargin}"
+                  Click="Secondary_Click" />
+          <Button x:Name="PrimaryButton"
+                  Width="{DynamicResource DialogButtonWidth}"
+                  Click="Primary_Click" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

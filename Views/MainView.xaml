@@ -1,0 +1,141 @@
+<UserControl x:Class="PathSelect.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource WindowBackgroundBrush}">
+  <Grid Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0" Margin="{DynamicResource HeaderBottomMargin}">
+      <StackPanel DockPanel.Dock="Left">
+        <TextBlock Text="PathSelect" Style="{DynamicResource TitleTextStyle}" />
+        <TextBlock Text="Choose and monitor a configured network path."
+                   Style="{DynamicResource MutedTextStyle}"
+                   Margin="{DynamicResource SubtitleTopMargin}" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right"
+                  Orientation="Horizontal"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Center">
+        <Button Content="Refresh" Width="{DynamicResource HeaderButtonWidth}" Command="{Binding RefreshCommand}" />
+        <Button Content="Settings..."
+                Width="{DynamicResource SettingsButtonWidth}"
+                Margin="{DynamicResource HeaderButtonSpacingMargin}"
+                Command="{Binding DataContext.ShowSettingsCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+        <Button Content="About"
+                Width="{DynamicResource HeaderButtonWidth}"
+                Margin="{DynamicResource HeaderButtonSpacingMargin}"
+                Command="{Binding DataContext.ShowAboutCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+      </StackPanel>
+    </DockPanel>
+
+    <ScrollViewer x:Name="MainScrollViewer"
+                  Grid.Row="1"
+                  VerticalScrollBarVisibility="Auto"
+                  VerticalContentAlignment="Stretch"
+                  Background="{DynamicResource WindowBackgroundBrush}">
+      <Grid Background="{DynamicResource WindowBackgroundBrush}"
+            MinHeight="{Binding ViewportHeight, ElementName=MainScrollViewer}">
+      <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+      <Border Grid.Row="0" Style="{DynamicResource CardStyle}" Margin="{DynamicResource CardBottomMargin}">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+          <TextBlock Text="Current Status" Style="{DynamicResource SectionTitleTextStyle}" />
+          <Grid Grid.Row="1" Margin="{DynamicResource SectionContentTopMargin}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="{DynamicResource StatusLabelColumnWidth}" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding CurrentPathLabel}" Style="{DynamicResource LabelTextStyle}" VerticalAlignment="Center" />
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CurrentPathValue}" Style="{DynamicResource ProminentValueTextStyle}" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding SecondaryPathLabel}" Style="{DynamicResource LabelTextStyle}" VerticalAlignment="Center" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SecondaryPathValue}" Style="{DynamicResource StatusTextStyle}" TextWrapping="Wrap" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Switching Method" Style="{DynamicResource LabelTextStyle}" VerticalAlignment="Center" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SwitchingMethodStatus}" Style="{DynamicResource StatusTextStyle}" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Network Status" Style="{DynamicResource LabelTextStyle}" VerticalAlignment="Center" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding NetworkStatusValue}" Style="{DynamicResource MutedTextStyle}" TextWrapping="Wrap" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Metrics" Style="{DynamicResource LabelTextStyle}" VerticalAlignment="Center" Margin="{DynamicResource SummaryRowTopMargin}" />
+            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MetricStatus}" Style="{DynamicResource MutedTextStyle}" TextWrapping="Wrap" Margin="{DynamicResource SummaryRowTopMargin}" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="{DynamicResource CardHeadingBottomMargin}">
+        <TextBlock Text="Switching Method" Style="{DynamicResource StatusTextStyle}" VerticalAlignment="Center" Margin="{DynamicResource MethodLabelRightMargin}" />
+        <RadioButton Content="Adapter Control"
+                     IsChecked="{Binding IsAdapterControlSelected}"
+                     IsEnabled="{Binding IsNotSwitching}" />
+        <RadioButton Content="Priority Routing"
+                     IsChecked="{Binding IsPriorityRoutingSelected}"
+                     IsEnabled="{Binding IsNotSwitching}"
+                     Margin="{DynamicResource MethodOptionLeftMargin}" />
+      </StackPanel>
+
+      <TextBlock Grid.Row="2"
+                 Text="Configured Paths"
+                 Style="{DynamicResource SectionTitleTextStyle}"
+                 Margin="{DynamicResource SectionHeadingBottomMargin}" />
+
+      <Grid Grid.Row="3">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="{DynamicResource StandardColumnGap}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Style="{DynamicResource SelectableCardStyle}" Tag="{Binding IsPathACardSelected}">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding PathATitle}" Style="{DynamicResource SectionTitleTextStyle}" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding PathACardStateText}"
+                         Style="{DynamicResource CardStateTextStyle}"
+                         Tag="{Binding IsPathACardSelected}"
+                         Margin="{DynamicResource CardStateLabelLeftMargin}" />
+            </Grid>
+            <TextBlock Grid.Row="1" Text="{Binding PathAStatus}" Style="{DynamicResource StatusTextStyle}" Margin="{DynamicResource PathStatusMargin}" />
+            <TextBlock Grid.Row="2" Text="{Binding PathADetails}"
+                       Style="{DynamicResource MutedTextStyle}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Top"
+                       Margin="{DynamicResource PathDetailsBottomMargin}" />
+            <Button Grid.Row="3"
+                    Content="{Binding PathAActionText}"
+                    Height="{DynamicResource PathActionButtonHeight}"
+                    IsEnabled="{Binding IsPathAButtonEnabled}"
+                    Command="{Binding UsePathACommand}" />
+          </Grid>
+        </Border>
+        <Border Grid.Column="2" Style="{DynamicResource SelectableCardStyle}" Tag="{Binding IsPathBCardSelected}">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+              <TextBlock Text="{Binding PathBTitle}" Style="{DynamicResource SectionTitleTextStyle}" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding PathBCardStateText}"
+                         Style="{DynamicResource CardStateTextStyle}"
+                         Tag="{Binding IsPathBCardSelected}"
+                         Margin="{DynamicResource CardStateLabelLeftMargin}" />
+            </Grid>
+            <TextBlock Grid.Row="1" Text="{Binding PathBStatus}" Style="{DynamicResource StatusTextStyle}" Margin="{DynamicResource PathStatusMargin}" />
+            <TextBlock Grid.Row="2" Text="{Binding PathBDetails}"
+                       Style="{DynamicResource MutedTextStyle}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Top"
+                       Margin="{DynamicResource PathDetailsBottomMargin}" />
+            <Button Grid.Row="3"
+                    Content="{Binding PathBActionText}"
+                    Height="{DynamicResource PathActionButtonHeight}"
+                    IsEnabled="{Binding IsPathBButtonEnabled}"
+                    Command="{Binding UsePathBCommand}" />
+          </Grid>
+        </Border>
+      </Grid>
+      </Grid>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

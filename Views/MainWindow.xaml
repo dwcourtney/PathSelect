@@ -1,0 +1,31 @@
+<Window x:Class="PathSelect.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="clr-namespace:PathSelect.ViewModels"
+        xmlns:views="clr-namespace:PathSelect.Views"
+        Title="PathSelect"
+        Width="{DynamicResource MainWindowStartupWidth}"
+        Height="{DynamicResource MainWindowStartupHeight}"
+        MinWidth="{DynamicResource MainWindowMinimumWidth}"
+        MinHeight="{DynamicResource MainWindowMinimumHeight}"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}">
+  <Window.Resources>
+    <DataTemplate DataType="{x:Type viewModels:MainViewModel}"><views:MainView /></DataTemplate>
+    <DataTemplate DataType="{x:Type viewModels:SettingsViewModel}"><views:SettingsView /></DataTemplate>
+  </Window.Resources>
+  <Grid Margin="{DynamicResource WindowPadding}"
+        Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+    <ContentControl Grid.Row="0"
+                    Background="{DynamicResource WindowBackgroundBrush}"
+                    Content="{Binding CurrentViewModel}" />
+
+    <Border Grid.Row="1" Style="{DynamicResource StatusPanelStyle}" Margin="{DynamicResource StatusBarTopMargin}">
+      <TextBlock Text="{Binding StatusMessage}"
+                 Style="{DynamicResource StatusTextStyle}"
+                 VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</Window>

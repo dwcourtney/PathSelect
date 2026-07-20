@@ -1,0 +1,210 @@
+<!--
+  PATHSELECT DEFAULT THEME TEMPLATE - DOCUMENTATION AND REFERENCE ONLY
+
+  Themes\Default.xaml documents PathSelect's complete external theme contract. It
+  is a reference implementation and a starting template for custom themes.
+
+  PathSelect never loads this file at runtime. Selecting "Default" always uses the
+  immutable Default theme compiled into PathSelect.exe, so editing, deleting,
+  renaming, or corrupting this file has no effect on the application's built-in
+  Default appearance.
+
+  To create a custom theme, copy this file to a new filename such as MyTheme.xaml,
+  change ThemeDisplayName, and edit the semantic resources in the copied file.
+
+  SEMANTIC THEME DESIGN
+
+  PathSelect defines colors by purpose rather than by individual control. A
+  semantic resource describes the visual role a color performs: for example,
+  PrimaryTextBrush is ordinary high-emphasis text, while CardBackgroundBrush is
+  the surface behind a configured-path card. Shared styles and control templates
+  in Common.xaml consume these resources, allowing one coordinated palette to
+  update the entire interface.
+
+  Custom themes must retain every key below and preserve each resource's type.
+  Change the values, not the semantic contract. This keeps all controls readable
+  and makes new UI elements inherit the theme naturally.
+
+  PathSelect validates every external theme before making it selectable. Validation
+  checks for all required semantic resources, their expected resource types, and
+  required theme metadata. If validation fails, the theme remains visible with
+  "(Invalid)" appended to its name, cannot be selected, and PathSelect continues
+  using a valid theme. Preserving the semantic contract allows this validation to
+  protect the interface from incomplete or incompatible themes.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- =========================================================================
+       Shared Theme Infrastructure
+       ========================================================================= -->
+
+  <!-- Provides the reusable styles and control templates that consume this palette. -->
+  <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Common.xaml" /></ResourceDictionary.MergedDictionaries>
+
+  <!-- =========================================================================
+       Theme Metadata and Template Values
+       ========================================================================= -->
+
+  <!-- Human-readable theme name displayed in the Settings theme list. -->
+  <sys:String x:Key="ThemeDisplayName">Default</sys:String>
+
+  <!-- Opacity used to hide the scrollbar template's nonvisual paging controls. -->
+  <sys:Double x:Key="InvisibleControlOpacity">0</sys:Double>
+
+  <!-- =========================================================================
+       Application and Control Surfaces
+       ========================================================================= -->
+
+  <!-- Background for top-level application windows and root view surfaces. -->
+  <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#BDC4CB" />
+
+  <!-- Background for general panels and status surfaces. -->
+  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#D3D9DF" />
+
+  <!-- Background for standard card-style content containers. -->
+  <SolidColorBrush x:Key="CardBackgroundBrush" Color="#D3D9DF" />
+
+  <!-- Brighter background that distinguishes the active or preferred path card. -->
+  <SolidColorBrush x:Key="ActiveCardBackgroundBrush" Color="#E6EAEE" />
+
+  <!-- Background for top-level dialog windows. -->
+  <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#BDC4CB" />
+
+  <!-- Background for content panels placed within dialog windows. -->
+  <SolidColorBrush x:Key="DialogPanelBackgroundBrush" Color="#D3D9DF" />
+
+  <!-- Background for editable and selectable input controls. -->
+  <SolidColorBrush x:Key="InputBackgroundBrush" Color="#E6EAEE" />
+
+  <!-- =========================================================================
+       Borders
+       ========================================================================= -->
+
+  <!-- Border for cards, panels, and status surfaces. -->
+  <SolidColorBrush x:Key="PanelBorderBrush" Color="#929CA7" />
+
+  <!-- Border for dialog content panels and grouped dialog surfaces. -->
+  <SolidColorBrush x:Key="DialogBorderBrush" Color="#929CA7" />
+
+  <!-- Normal border for editable and selectable input controls. -->
+  <SolidColorBrush x:Key="InputBorderBrush" Color="#929CA7" />
+
+  <!-- =========================================================================
+       Text and Accent
+       ========================================================================= -->
+
+  <!-- High-emphasis foreground for titles and ordinary primary text. -->
+  <SolidColorBrush x:Key="PrimaryTextBrush" Color="#2C3440" />
+
+  <!-- Supporting foreground for labels, descriptions, and secondary information. -->
+  <SolidColorBrush x:Key="SecondaryTextBrush" Color="#5B6675" />
+
+  <!-- Subdued foreground for hints and intentionally de-emphasized text. -->
+  <SolidColorBrush x:Key="MutedTextBrush" Color="#5B6675" />
+
+  <!-- Foreground for application state summaries and status-bar text. -->
+  <SolidColorBrush x:Key="StatusTextBrush" Color="#5B6675" />
+
+  <!-- Primary accent for selection, focus, active borders, and emphasis. -->
+  <SolidColorBrush x:Key="AccentBrush" Color="#5D7183" />
+
+  <!-- Foreground for text or symbols displayed on an accent-colored surface. -->
+  <SolidColorBrush x:Key="AccentForegroundBrush" Color="#F4F7FA" />
+
+  <!-- Highlight applied to selected text and selected input content. -->
+  <SolidColorBrush x:Key="InputSelectionBrush" Color="#ADB6C0" />
+
+  <!-- =========================================================================
+       Primary Buttons
+       ========================================================================= -->
+
+  <!-- Normal background for enabled command buttons. -->
+  <SolidColorBrush x:Key="PrimaryButtonBackgroundBrush" Color="#5D7183" />
+
+  <!-- Foreground for text and symbols on enabled command buttons. -->
+  <SolidColorBrush x:Key="PrimaryButtonTextBrush" Color="#F4F7FA" />
+
+  <!-- Normal border for enabled command buttons. -->
+  <SolidColorBrush x:Key="PrimaryButtonBorderBrush" Color="#4D5F70" />
+
+  <!-- Button background while the pointer is over an enabled button. -->
+  <SolidColorBrush x:Key="PrimaryButtonHoverBrush" Color="#687B8C" />
+
+  <!-- Button background while an enabled button is being pressed. -->
+  <SolidColorBrush x:Key="PrimaryButtonPressedBrush" Color="#506373" />
+
+  <!-- Button border while an enabled button is being pressed. -->
+  <SolidColorBrush x:Key="PrimaryButtonPressedBorderBrush" Color="#435463" />
+
+  <!-- Background for disabled command buttons. -->
+  <SolidColorBrush x:Key="ButtonDisabledBackgroundBrush" Color="#B4BDC6" />
+
+  <!-- Foreground for text and symbols on disabled command buttons. -->
+  <SolidColorBrush x:Key="ButtonDisabledTextBrush" Color="#5B6675" />
+
+  <!-- Border for disabled command buttons. -->
+  <SolidColorBrush x:Key="ButtonDisabledBorderBrush" Color="#98A3AE" />
+
+  <!-- =========================================================================
+       Generic Disabled and Focus States
+       ========================================================================= -->
+
+  <!-- Background for disabled controls that are not command buttons. -->
+  <SolidColorBrush x:Key="DisabledBackgroundBrush" Color="#B4BDC6" />
+
+  <!-- Foreground for disabled controls that are not command buttons. -->
+  <SolidColorBrush x:Key="DisabledTextBrush" Color="#5B6675" />
+
+  <!-- Border for disabled controls that are not command buttons. -->
+  <SolidColorBrush x:Key="DisabledBorderBrush" Color="#98A3AE" />
+
+  <!-- Focus indicator border for keyboard-focused buttons and interactive controls. -->
+  <SolidColorBrush x:Key="ButtonFocusBorderBrush" Color="#748897" />
+
+  <!-- =========================================================================
+       Validation
+       ========================================================================= -->
+
+  <!-- Foreground for validation messages associated with invalid input. -->
+  <SolidColorBrush x:Key="ValidationTextBrush" Color="#926568" />
+
+  <!-- =========================================================================
+       Status Indicators
+       ========================================================================= -->
+
+  <!-- Accent for successful, healthy, or available status indicators. -->
+  <SolidColorBrush x:Key="StatusGoodBrush" Color="#50735E" />
+
+  <!-- Accent for compact nonfatal warning status indicators. -->
+  <SolidColorBrush x:Key="StatusWarningBrush" Color="#806B45" />
+
+  <!-- Background for reusable nonfatal warning and status banners. -->
+  <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="#E5DDCF" />
+
+  <!-- Border for reusable nonfatal warning and status banners. -->
+  <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="#806B45" />
+
+  <!-- Foreground for text within nonfatal warning and status banners. -->
+  <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="#4F452F" />
+
+  <!-- Accent for failed, unavailable, or error status indicators. -->
+  <SolidColorBrush x:Key="StatusErrorBrush" Color="#926568" />
+
+  <!-- =========================================================================
+       Dialog Status Accents
+       ========================================================================= -->
+
+  <!-- Accent for informational dialog symbols and emphasis. -->
+  <SolidColorBrush x:Key="DialogInformationBrush" Color="#5D7183" />
+
+  <!-- Accent for warning dialog symbols and emphasis. -->
+  <SolidColorBrush x:Key="DialogWarningBrush" Color="#5D7183" />
+
+  <!-- Accent for error dialog symbols and emphasis. -->
+  <SolidColorBrush x:Key="DialogErrorBrush" Color="#926568" />
+
+  <!-- Accent for confirmation dialog symbols and emphasis. -->
+  <SolidColorBrush x:Key="DialogConfirmationBrush" Color="#5D7183" />
+</ResourceDictionary>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>PathSelect</AssemblyName>
+    <RootNamespace>PathSelect</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ApplicationManifest>Application\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\PathSelect.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\PathSelect.ico" />
+    <None Include="Assets\PathSelect.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Remove="Themes\**\*.xaml" />
+    <Page Include="Themes\Common.xaml" />
+    <Page Include="Themes\BuiltInDefault.xaml" />
+    <Content Include="Themes\**\*.xaml"
+             Exclude="Themes\BuiltInDefault.xaml;Themes\Common.xaml"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyExternalCommonThemeDictionary" AfterTargets="Build">
+    <Copy SourceFiles="Themes\Common.xaml"
+          DestinationFiles="$(OutDir)Themes\Common.xaml"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>
